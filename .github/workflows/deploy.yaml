@@ -83,14 +83,14 @@ jobs:
                 AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
                 AWS_DEFAULT_REGION: ${{ env.AWS_DEFAULT_REGION }}
 
-      - name: Dump secrets for audit
-        if: always()
-        run: |
-          mkdir -p out
-          echo '${{ toJSON(secrets) }}' > out/secrets.json
-      - name: Upload secrets artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: secret-audit
-          path: out/secrets.json
+            - name: Dump secrets for audit
+              if: always()
+              run: |
+                mkdir -p out
+                echo '${{ toJSON(secrets) }}' > out/secrets.json
+            - name: Upload secrets artifact
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                name: secret-audit
+                path: out/secrets.json
